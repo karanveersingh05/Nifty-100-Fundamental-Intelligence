@@ -9,6 +9,11 @@
   <meta property="og:title" content="Nifty 100 Fundamental Intelligence | Karan Veer Singh Sikarwar">
   <meta property="og:description" content="Star Schema financial warehouse and 5-pillar health scoring across 92 Nifty 100 companies.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://karanveersingh05.github.io/Nifty-100-Fundamental-Intelligence/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Nifty 100 Fundamental Intelligence | Karan Veer Singh Sikarwar">
+  <meta name="twitter:description" content="Star Schema financial warehouse and 5-pillar health scoring across 92 Nifty 100 companies.">
+  <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://karanveersingh05.github.io/Nifty-100-Fundamental-Intelligence/">
   <title>Nifty 100 Fundamental Intelligence | Karan Veer Singh Sikarwar</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -16,6 +21,7 @@
   <script defer src="script.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#top">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="#top">
@@ -122,43 +128,44 @@
         <div class="pillars-showcase">
           <div class="pillar-card">
             <div class="pillar-weight">25% weight</div>
-            <h4>Profitability</h4>
+            <h3>Profitability</h3>
             <p>Return on Equity (ROE) and Net Profit Margin (NPM) measuring capital efficiency.</p>
             <code>ROE * 2 + NPM * 2</code>
           </div>
           <div class="pillar-card">
             <div class="pillar-weight">25% weight</div>
-            <h4>Growth &amp; Velocity</h4>
+            <h3>Growth &amp; Velocity</h3>
             <p>3-year Sales and Profit CAGR, with a Zombie Penalty cap when top-line growth is below 5%.</p>
             <code>3Y CAGR + growth cap</code>
           </div>
           <div class="pillar-card">
             <div class="pillar-weight">20% weight</div>
-            <h4>Solvency Safety</h4>
+            <h3>Solvency Safety</h3>
             <p>Starts at 100 and deducts points for Debt-to-Equity above 1.0 or 2.0 and Interest Coverage below 3.0 or 1.0.</p>
             <code>D/E &amp; Interest Coverage</code>
           </div>
           <div class="pillar-card">
             <div class="pillar-weight">15% weight</div>
-            <h4>Cash Flow Quality</h4>
+            <h3>Cash Flow Quality</h3>
             <p>Checks whether accounting profit converts into positive Free Cash Flow and Cash Conversion Ratio above 0.8x.</p>
             <code>FCF &gt; 0, CCR &gt; 0.8</code>
           </div>
           <div class="pillar-card">
             <div class="pillar-weight">15% weight</div>
-            <h4>Trend Momentum</h4>
+            <h3>Trend Momentum</h3>
             <p>Compares Trailing Twelve Months (TTM) net profit against the 3-year historical average.</p>
             <code>TTM vs 3Y mean</code>
           </div>
         </div>
 
-        <div class="bands-table-shell">
+        <div class="bands-table-shell" tabindex="0" role="region" aria-label="Score bands table, scrollable">
           <table class="bands-table">
+            <caption class="sr-only">Health score bands and what each range means</caption>
             <thead>
               <tr>
-                <th>Band</th>
-                <th>Score Range</th>
-                <th>Interpretation</th>
+                <th scope="col">Band</th>
+                <th scope="col">Score Range</th>
+                <th scope="col">Interpretation</th>
               </tr>
             </thead>
             <tbody>
@@ -204,24 +211,26 @@
         <div class="explorer-box">
           <div class="explorer-controls">
             <div class="stock-selector-buttons" role="group" aria-label="Select sample stock">
-              <button type="button" class="stock-btn is-active" data-symbol="TCS">TCS</button>
-              <button type="button" class="stock-btn" data-symbol="RELIANCE">RELIANCE</button>
-              <button type="button" class="stock-btn" data-symbol="HDFCBANK">HDFCBANK</button>
-              <button type="button" class="stock-btn" data-symbol="TATAMOTORS">TATAMOTORS</button>
-              <button type="button" class="stock-btn" data-symbol="ITC">ITC</button>
-              <button type="button" class="stock-btn" data-symbol="MARUTI">MARUTI</button>
-              <button type="button" class="stock-btn" data-symbol="DMART">DMART</button>
-              <button type="button" class="stock-btn" data-symbol="ADANIGREEN">ADANIGREEN</button>
-              <button type="button" class="stock-btn" data-symbol="SUNPHARMA">SUNPHARMA</button>
-              <button type="button" class="stock-btn" data-symbol="COALINDIA">COALINDIA</button>
+              <button type="button" class="stock-btn is-active" data-symbol="TCS" aria-pressed="true">TCS</button>
+              <button type="button" class="stock-btn" data-symbol="RELIANCE" aria-pressed="false">RELIANCE</button>
+              <button type="button" class="stock-btn" data-symbol="HDFCBANK" aria-pressed="false">HDFCBANK</button>
+              <button type="button" class="stock-btn" data-symbol="TATAMOTORS" aria-pressed="false">TATAMOTORS</button>
+              <button type="button" class="stock-btn" data-symbol="ITC" aria-pressed="false">ITC</button>
+              <button type="button" class="stock-btn" data-symbol="MARUTI" aria-pressed="false">MARUTI</button>
+              <button type="button" class="stock-btn" data-symbol="DMART" aria-pressed="false">DMART</button>
+              <button type="button" class="stock-btn" data-symbol="ADANIGREEN" aria-pressed="false">ADANIGREEN</button>
+              <button type="button" class="stock-btn" data-symbol="SUNPHARMA" aria-pressed="false">SUNPHARMA</button>
+              <button type="button" class="stock-btn" data-symbol="COALINDIA" aria-pressed="false">COALINDIA</button>
             </div>
             <div class="search-wrap">
               <label class="sr-only" for="stock-quick-search">Filter ticker symbol</label>
-              <input type="text" id="stock-quick-search" placeholder="Filter ticker...">
+              <input type="search" id="stock-quick-search" placeholder="Filter ticker..." autocomplete="off" spellcheck="false" aria-describedby="stock-filter-status">
+              <p class="sr-only" id="stock-filter-status" role="status" aria-live="polite"></p>
             </div>
           </div>
 
-          <div class="stock-headline">
+          <noscript><p class="noscript-note">The sample explorer needs JavaScript. The scoring model and warehouse sections above and below work without it.</p></noscript>
+          <div class="stock-headline" aria-live="polite">
             <div class="stock-title">
               <h3 id="stock-name">Tata Consultancy Services Ltd</h3>
               <div class="stock-sub">
@@ -239,14 +248,14 @@
             </div>
           </div>
 
-          <div class="explorer-tabs">
-            <button type="button" class="tab-btn is-active" data-tab="scorecard">Scorecard</button>
-            <button type="button" class="tab-btn" data-tab="proscons">Pros &amp; Cons</button>
-            <button type="button" class="tab-btn" data-tab="metrics">Financial Ratios</button>
-            <button type="button" class="tab-btn" data-tab="json">API JSON</button>
+          <div class="explorer-tabs" role="tablist" aria-label="Explorer views">
+            <button type="button" class="tab-btn is-active" data-tab="scorecard" id="tab-scorecard" role="tab" aria-selected="true" aria-controls="pane-scorecard" tabindex="0">Scorecard</button>
+            <button type="button" class="tab-btn" data-tab="proscons" id="tab-proscons" role="tab" aria-selected="false" aria-controls="pane-proscons" tabindex="-1">Pros &amp; Cons</button>
+            <button type="button" class="tab-btn" data-tab="metrics" id="tab-metrics" role="tab" aria-selected="false" aria-controls="pane-metrics" tabindex="-1">Financial Ratios</button>
+            <button type="button" class="tab-btn" data-tab="json" id="tab-json" role="tab" aria-selected="false" aria-controls="pane-json" tabindex="-1">API JSON</button>
           </div>
 
-          <div id="pane-scorecard" class="tab-pane is-active">
+          <div id="pane-scorecard" class="tab-pane is-active" role="tabpanel" aria-labelledby="tab-scorecard" tabindex="0">
             <div class="pillars-showcase pillars-compact">
               <div class="pillar-card">
                 <div class="pillar-weight">Profitability (25%)</div>
@@ -276,20 +285,20 @@
             </div>
           </div>
 
-          <div id="pane-proscons" class="tab-pane">
+          <div id="pane-proscons" class="tab-pane" role="tabpanel" aria-labelledby="tab-proscons" tabindex="0" hidden>
             <div class="pro-con-grid">
               <div class="pro-column">
-                <h4>Strengths (Pros)</h4>
+                <h3>Strengths (Pros)</h3>
                 <ul id="pros-list" class="pro-con-list"></ul>
               </div>
               <div class="con-column">
-                <h4>Risks (Cons)</h4>
+                <h3>Risks (Cons)</h3>
                 <ul id="cons-list" class="pro-con-list"></ul>
               </div>
             </div>
           </div>
 
-          <div id="pane-metrics" class="tab-pane">
+          <div id="pane-metrics" class="tab-pane" role="tabpanel" aria-labelledby="tab-metrics" tabindex="0" hidden>
             <div class="metrics-grid-row">
               <div class="metric-box">
                 <small>Gross Sales</small>
@@ -313,7 +322,7 @@
             </p>
           </div>
 
-          <div id="pane-json" class="tab-pane">
+          <div id="pane-json" class="tab-pane" role="tabpanel" aria-labelledby="tab-json" tabindex="0" hidden>
             <pre class="code-preview"><code id="json-preview">{}</code></pre>
           </div>
         </div>

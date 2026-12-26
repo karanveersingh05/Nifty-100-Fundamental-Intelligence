@@ -4,17 +4,28 @@
   const mainNav = document.querySelector("#main-nav");
 
   if (menuBtn && mainNav) {
-    menuBtn.addEventListener("click", () => {
-      const open = menuBtn.getAttribute("aria-expanded") !== "true";
+    const setMenu = (open) => {
       menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
       mainNav.classList.toggle("is-open", open);
+    };
+    menuBtn.addEventListener("click", () => {
+      setMenu(menuBtn.getAttribute("aria-expanded") !== "true");
     });
-
     mainNav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        menuBtn.setAttribute("aria-expanded", "false");
-        mainNav.classList.remove("is-open");
-      });
+      link.addEventListener("click", () => setMenu(false));
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && mainNav.classList.contains("is-open")) {
+        setMenu(false);
+        menuBtn.focus();
+      }
+    });
+    document.addEventListener("click", (event) => {
+      if (mainNav.classList.contains("is-open") &&
+          !mainNav.contains(event.target) && !menuBtn.contains(event.target)) {
+        setMenu(false);
+      }
     });
   }
 
@@ -369,7 +380,9 @@
 
     
     buttons.forEach((btn) => {
-      btn.classList.toggle("is-active", btn.dataset.symbol === symbol);
+      const active = btn.dataset.symbol === symbol;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
     });
 
     
@@ -390,8 +403,8 @@
     scoreTrend.textContent = data.trend_score.toFixed(1);
 
     
-    metricSales.textContent = `₹${data.sales_cr.toLocaleString()} Cr`;
-    metricProfit.textContent = `₹${data.net_profit_cr.toLocaleString()} Cr`;
+    metricSales.textContent = `₹${data.sales_cr.toLocaleString("en-IN")} Cr`;
+    metricProfit.textContent = `₹${data.net_profit_cr.toLocaleString("en-IN")} Cr`;
     metricNpm.textContent = `${data.npm_pct}%`;
     metricDte.textContent = data.debt_to_equity.toFixed(2);
 
@@ -400,7 +413,13 @@
     data.pros.forEach((proText) => {
       const li = document.createElement("li");
       li.className = "pro-li";
-      li.innerHTML = `<span class="bullet">✓</span> <span>${proText}</span>`;
+      const bullet = document.createElement("span");
+      bullet.className = "bullet";
+      bullet.setAttribute("aria-hidden", "true");
+      bullet.textContent = "✓";
+      const text = document.createElement("span");
+      text.textContent = proText;
+      li.append(bullet, text);
       prosList.appendChild(li);
     });
 
@@ -409,7 +428,13 @@
     data.cons.forEach((conText) => {
       const li = document.createElement("li");
       li.className = "con-li";
-      li.innerHTML = `<span class="bullet">✕</span> <span>${conText}</span>`;
+      const bullet = document.createElement("span");
+      bullet.className = "bullet";
+      bullet.setAttribute("aria-hidden", "true");
+      bullet.textContent = "✕";
+      const text = document.createElement("span");
+      text.textContent = conText;
+      li.append(bullet, text);
       consList.appendChild(li);
     });
 
@@ -454,25 +479,54 @@
   const tabButtons = document.querySelectorAll(".tab-btn");
   const tabPanes = document.querySelectorAll(".tab-pane");
 
-  tabButtons.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const target = tab.dataset.tab;
-      currentTab = target;
-
-      tabButtons.forEach((b) => b.classList.toggle("is-active", b === tab));
-      tabPanes.forEach((p) => p.classList.toggle("is-active", p.id === `pane-${target}`));
+  const activateTab = (tab, focus = false) => {
+    const target = tab.dataset.tab;
+    currentTab = target;
+    tabButtons.forEach((b) => {
+      const active = b === tab;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-selected", String(active));
+      b.tabIndex = active ? 0 : -1;
+    });
+    tabPanes.forEach((p) => {
+      const active = p.id === `pane-${target}`;
+      p.classList.toggle("is-active", active);
+      p.hidden = !active;
+    });
+    if (focus) tab.focus();
+  };
+  tabButtons.forEach((tab, index) => {
+    tab.addEventListener("click", () => activateTab(tab));
+    tab.addEventListener("keydown", (event) => {
+      let next = null;
+      if (event.key === "ArrowRight") next = tabButtons[(index + 1) % tabButtons.length];
+      if (event.key === "ArrowLeft") next = tabButtons[(index - 1 + tabButtons.length) % tabButtons.length];
+      if (event.key === "Home") next = tabButtons[0];
+      if (event.key === "End") next = tabButtons[tabButtons.length - 1];
+      if (next) {
+        event.preventDefault();
+        activateTab(next, true);
+      }
     });
   });
 
   
   const quickSearch = document.querySelector("#stock-quick-search");
+  const filterStatus = document.querySelector("#stock-filter-status");
   if (quickSearch) {
     quickSearch.addEventListener("input", (e) => {
-      const val = e.target.value.toUpperCase();
+      const val = e.target.value.trim().toUpperCase();
+      let visible = 0;
       buttons.forEach((btn) => {
-        const sym = btn.dataset.symbol.toUpperCase();
-        btn.style.display = sym.includes(val) ? "inline-block" : "none";
+        const match = btn.dataset.symbol.toUpperCase().includes(val);
+        btn.hidden = !match;
+        if (match) visible += 1;
       });
+      if (filterStatus) {
+        filterStatus.textContent = val
+          ? (visible ? `${visible} ticker${visible === 1 ? "" : "s"} match ${val}.` : `No sample ticker matches ${val}.`)
+          : "";
+      }
     });
   }
 
